@@ -1,0 +1,29 @@
+package z:tenant-conviction@1.0.0;
+
+world tenant-conviction {
+  import host:tenant/tenant-context@1.0.0;
+  import host:interfaces/logging@2.1.0;
+  import host:interfaces/kv-store@2.1.0;
+  import host:interfaces/http@2.1.0;
+  import host:interfaces/http-with-placeholders@2.1.0;
+
+  export contracts;
+}
+
+interface contracts {
+  record generic-input {
+    input:        option<list<u8>>,
+    user-profile: option<list<u8>>,
+    context:      option<list<u8>>,
+  }
+
+  // Validate a proposed trade against the user's mandate and execute it
+  // via http-with-placeholders (API key never enters WASM memory).
+  execute-trade: func(req: generic-input) -> result<list<u8>, string>;
+
+  // Read back the mandate constraints stored for this tenant.
+  get-mandate: func(req: generic-input) -> result<list<u8>, string>;
+
+  // Store or update mandate constraints (called once during setup).
+  set-mandate: func(req: generic-input) -> result<list<u8>, string>;
+}

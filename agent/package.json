@@ -1,0 +1,21 @@
+{
+  "name": "t3-conviction-agent",
+  "version": "1.0.0",
+  "description": "Delegated Trading Mandate Agent — AI trading signals with T3 TEE mandate enforcement",
+  "main": "dist/agent.js",
+  "scripts": {
+    "build": "tsc",
+    "setup": "node dist/agent.js --setup",
+    "start": "node dist/agent.js",
+    "demo": "npx ts-node agent.ts --setup && npx ts-node agent.ts"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@terminal3/t3n-sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  }
+}
